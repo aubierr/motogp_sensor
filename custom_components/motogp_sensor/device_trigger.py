@@ -54,7 +54,10 @@ async def async_get_triggers(hass: HomeAssistant, device_id: str) -> list[dict[s
         return []
     entity_registry = er.async_get(hass)
     triggers: list[dict[str, str]] = []
-    for entry_id in device.config_entries:
+    # The device identifier is (DOMAIN, entry_id); DeviceEntry.config_entries
+    # is deprecated since a device belongs to a single config entry.
+    entry_ids = [value for domain, value in device.identifiers if domain == DOMAIN]
+    for entry_id in entry_ids:
         for trigger_type, (suffix, platform, _state) in TRIGGERS.items():
             entity_id = entity_registry.async_get_entity_id(
                 platform, DOMAIN, f"{entry_id}_{suffix}"

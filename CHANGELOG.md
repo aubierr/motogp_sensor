@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1
+
+### Fixes
+
+- **Integration failed to load**: Pulselive retired `/v1/results/standings` (HTTP 410 Gone). Rider standings now come from `/v2/results/world-standings`.
+- **Off-season**: when the new season becomes current with only tests in its calendar, the integration keeps the previous season (final standings, last results) until the new season's Grands Prix are published.
+- Device triggers no longer use `DeviceEntry.config_entries`, deprecated in recent Home Assistant versions.
+
 ## 2.0.0
 
 Rewrite following the Home Assistant integration guidelines (`entry.runtime_data`, coordinator entities, entity descriptions, options flow, translations and icon translations, diagnostics, tests). Existing config entries are migrated automatically and entities keep their entity ids.

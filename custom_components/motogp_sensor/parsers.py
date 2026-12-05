@@ -95,16 +95,16 @@ def number(value: float) -> int | float:
 # ── Season / category ─────────────────────────────────────────────────────────
 
 
+def find_seasons(raw: Any) -> list[tuple[str, int | None]]:
+    """Return (uuid, year) of every season, the current one first, then newest first."""
+    seasons = [s for s in _list(raw, "seasons", "items") if _str(s.get("id"))]
+    seasons.sort(key=lambda s: (s.get("current") is not True, -(_int(s.get("year")) or 0)))
+    return [(str(s["id"]), _int(s.get("year"))) for s in seasons]
+
+
 def find_current_season(raw: Any) -> tuple[str, int | None] | None:
     """Return (uuid, year) of the current season."""
-    seasons = [s for s in _list(raw, "seasons", "items") if _str(s.get("id"))]
-    if not seasons:
-        return None
-    season = next(
-        (s for s in seasons if s.get("current") is True),
-        max(seasons, key=lambda s: _int(s.get("year")) or 0),
-    )
-    return str(season["id"]), _int(season.get("year"))
+    return next(iter(find_seasons(raw)), None)
 
 
 def find_category_id(raw: Any) -> str | None:
@@ -289,6 +289,9 @@ def _named(item: dict[str, Any], key: str) -> str | None:
 
 
 def parse_rider_standings(raw: Any) -> tuple[RiderStanding, ...]:
+    """Parse v2 world standings ({"classification": {"rider": [...]}}) or a v1 list."""
+    if isinstance(raw, dict) and isinstance(raw.get("classification"), dict):
+        raw = raw["classification"].get("rider")
     rows: list[RiderStanding] = []
     for item in _list(raw, "classification", "standings", "items"):
         rider_id, name, num, country = _rider_fields(item)
@@ -304,7 +307,7 @@ def parse_rider_standings(raw: Any) -> tuple[RiderStanding, ...]:
                 name=name,
                 number=num,
                 country=country,
-                team=_named(item, "team"),
+                team=_named(item, "team") or _str(item.get("team_name")),
                 constructor=_named(item, "constructor"),
             )
         )

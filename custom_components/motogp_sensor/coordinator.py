@@ -134,15 +134,27 @@ class ScheduleCoordinator(MotoGPCoordinator[ScheduleData]):
     ) -> None:
         super().__init__(hass, entry, client, "schedule", SCHEDULE_INTERVAL)
 
-    async def _fetch(self) -> ScheduleData:
-        season = parsers.find_current_season(await self.client.seasons())
-        if season is None:
-            raise MotoGPApiError("No current MotoGP season found")
-        season_id, season_year = season
+    async def _season(
+        self, season_id: str, season_year: int | None
+    ) -> tuple[str, int | None, str, tuple[Event, ...]]:
         category_id = parsers.find_category_id(await self.client.categories(season_id))
         if category_id is None:
             raise MotoGPApiError(f"No MotoGP category in season {season_year}")
         events = parsers.parse_events(await self.client.events(season_id))
+        return season_id, season_year, category_id, events
+
+    async def _fetch(self) -> ScheduleData:
+        seasons = parsers.find_seasons(await self.client.seasons())
+        if not seasons:
+            raise MotoGPApiError("No current MotoGP season found")
+        # Off-season: the new season turns current with only tests in its
+        # calendar. Keep the previous season (final standings and results)
+        # until the new one has Grands Prix.
+        season_id, season_year, category_id, events = await self._season(*seasons[0])
+        if not events and len(seasons) > 1:
+            previous = await self._season(*seasons[1])
+            if previous[3]:
+                season_id, season_year, category_id, events = previous
         focus = parsers.find_focus_event(events, dt_util.now().date())
         sessions: tuple[Session, ...] = ()
         if focus is not None:

@@ -17,6 +17,7 @@ from custom_components.motogp_sensor.const import (
     DOMAIN,
     OPEN_METEO_URL,
     PULSELIVE_BASE_URL,
+    PULSELIVE_V2_BASE_URL,
 )
 
 pytest_plugins = "pytest_homeassistant_custom_component"
@@ -89,7 +90,9 @@ def mock_api(aioclient_mock: AiohttpClientMocker) -> AiohttpClientMocker:
         json=load_fixture("sessions_qat.json"),
     )
     aioclient_mock.get(f"{base}/results/sessions", json=[])
-    aioclient_mock.get(f"{base}/results/standings", json=load_fixture("standings.json"))
+    aioclient_mock.get(
+        f"{PULSELIVE_V2_BASE_URL}/results/world-standings", json=load_fixture("standings.json")
+    )
     aioclient_mock.get(
         f"{base}/results/session/{MAL_RACE_ID}/classification",
         json=load_fixture("classification_mal_rac.json"),

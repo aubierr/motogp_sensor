@@ -34,6 +34,8 @@ DEFAULT_NAME: Final = "MotoGP"
 
 # ── Endpoints ────────────────────────────────────────────────────────────────
 PULSELIVE_BASE_URL: Final = "https://api.motogp.pulselive.com/motogp/v1"
+# World standings moved to v2 (v1 /results/standings answers 410 Gone).
+PULSELIVE_V2_BASE_URL: Final = "https://api.motogp.pulselive.com/motogp/v2"
 OPEN_METEO_URL: Final = "https://api.open-meteo.com/v1/forecast"
 REQUEST_TIMEOUT: Final = 15
 
