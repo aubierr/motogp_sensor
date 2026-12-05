@@ -94,6 +94,30 @@ async def test_setup_creates_entities(
     assert config_entry.state is ConfigEntryState.NOT_LOADED
 
 
+async def test_off_season_keeps_previous_season(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    config_entry: MockConfigEntry,
+    request: pytest.FixtureRequest,
+) -> None:
+    """A new season with only tests in its calendar does not replace the last one."""
+    new_season = "961b11ab-74b6-4eef-948f-e58568631d14"
+    seasons = [{"id": new_season, "year": 2027, "current": True}] + [
+        {**s, "current": False} for s in load_fixture("seasons.json")
+    ]
+    aioclient_mock.get(f"{PULSELIVE_BASE_URL}/results/seasons", json=seasons)
+    aioclient_mock.get(
+        f"{PULSELIVE_BASE_URL}/results/events?seasonUuid={new_season}",
+        json=[{**e, "test": True} for e in load_fixture("events.json")[:2]],
+    )
+    request.getfixturevalue("mock_api")
+
+    await _setup(hass, config_entry)
+    assert config_entry.state is ConfigEntryState.LOADED
+    assert hass.states.get("sensor.motogp_current_season").state == "2026"
+    assert hass.states.get("sensor.motogp_rider_standings").state == "Marc Marquez"
+
+
 async def test_setup_retries_when_api_down(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, config_entry: MockConfigEntry
 ) -> None:
@@ -199,7 +223,11 @@ async def test_device_triggers(
     hass: HomeAssistant, mock_api: AiohttpClientMocker, config_entry: MockConfigEntry
 ) -> None:
     await _setup(hass, config_entry)
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, config_entry.entry_id)})
+    device = next(
+        d
+        for d in dr.async_entries_for_config_entry(dr.async_get(hass), config_entry.entry_id)
+        if (DOMAIN, config_entry.entry_id) in d.identifiers
+    )
     triggers = await async_get_device_automations(hass, DeviceAutomationType.TRIGGER, device.id)
     types = {t["type"] for t in triggers if t["domain"] == DOMAIN}
     # v1 never offered the race week triggers (unique_id suffix mismatch).

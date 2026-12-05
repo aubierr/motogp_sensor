@@ -9,7 +9,7 @@ from typing import Any
 
 import aiohttp
 
-from .const import OPEN_METEO_URL, PULSELIVE_BASE_URL, REQUEST_TIMEOUT
+from .const import OPEN_METEO_URL, PULSELIVE_BASE_URL, PULSELIVE_V2_BASE_URL, REQUEST_TIMEOUT
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -61,9 +61,11 @@ class MotoGPApiClient:
         )
 
     async def standings(self, season_id: str, category_id: str) -> Any:
+        """Return the rider championship, or None before the first race."""
         return await self._get(
-            f"{PULSELIVE_BASE_URL}/results/standings",
-            {"seasonUuid": season_id, "categoryUuid": category_id},
+            f"{PULSELIVE_V2_BASE_URL}/results/world-standings",
+            {"season": season_id, "category": category_id, "type": "rider"},
+            empty_ok=True,
         )
 
     async def classification(self, session_id: str) -> Any:

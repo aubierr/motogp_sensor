@@ -115,6 +115,20 @@ def test_rider_standings() -> None:
     assert leader.constructor == "Ducati"
 
 
+def test_rider_standings_empty_before_first_race() -> None:
+    # world-standings answers 404 before the first race of a season.
+    assert parsers.parse_rider_standings(None) == ()
+
+
+def test_seasons_current_first_then_newest() -> None:
+    raw = [
+        {"id": "old", "year": 2025, "current": False},
+        {"id": "new", "year": 2027, "current": True},
+        {"id": "last", "year": 2026, "current": False},
+    ]
+    assert parsers.find_seasons(raw) == [("new", 2027), ("last", 2026), ("old", 2025)]
+
+
 def test_classification() -> None:
     rows = parsers.parse_classification(load_fixture("classification_mal_rac.json"))
     winner, last = rows[0], rows[-1]
