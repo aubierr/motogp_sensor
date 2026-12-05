@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MotoGP Sensor",
+        "description": "Kalendarz sezonu, klasyfikacje, wyniki, pomiar czasu na żywo i pogoda na torze dla MotoGP. Dane z publicznego API Pulselive (nieoficjalna integracja).",
+        "data": {
+          "race_week_start_day": "Początek tygodnia wyścigowego"
+        },
+        "data_description": {
+          "race_week_start_day": "Kiedy włącza się czujnik binarny Tydzień wyścigowy. Wyłącza się na koniec dnia wyścigu, nie wcześniej niż 3 godziny po starcie wyścigu."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć z API MotoGP"
+    },
+    "abort": {
+      "single_instance_allowed": "MotoGP Sensor jest już skonfigurowany"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje MotoGP Sensor",
+        "data": {
+          "race_week_start_day": "Początek tygodnia wyścigowego"
+        },
+        "data_description": {
+          "race_week_start_day": "Kiedy włącza się czujnik binarny Tydzień wyścigowy. Wyłącza się na koniec dnia wyścigu, nie wcześniej niż 3 godziny po starcie wyścigu."
+        }
+      }
+    }
+  },
+  "selector": {
+    "race_week_start_day": {
+      "options": {
+        "monday": "Poniedziałek tygodnia GP",
+        "sunday": "Niedziela przed tygodniem GP",
+        "event_start": "Pierwszy dzień GP (tylko weekend wyścigowy)"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "race_week_started": "Rozpoczął się tydzień wyścigowy",
+      "race_week_ended": "Zakończył się tydzień wyścigowy",
+      "session_in_progress": "Sesja rozpoczęta",
+      "session_finished": "Sesja zakończona",
+      "session_red_flag": "Czerwona flaga",
+      "session_cancelled": "Sesja odwołana",
+      "session_delayed": "Sesja opóźniona",
+      "live_timing_online": "Pomiar czasu online",
+      "live_timing_offline": "Pomiar czasu offline"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "race_week": {
+        "name": "Tydzień wyścigowy"
+      },
+      "live_timing_online": {
+        "name": "Pomiar czasu online"
+      }
+    },
+    "calendar": {
+      "season_calendar": {
+        "name": "Kalendarz sezonu"
+      }
+    },
+    "sensor": {
+      "next_race": {
+        "name": "Następny wyścig"
+      },
+      "next_session": {
+        "name": "Następna sesja"
+      },
+      "current_season": {
+        "name": "Bieżący sezon"
+      },
+      "rider_standings": {
+        "name": "Klasyfikacja zawodników"
+      },
+      "team_standings": {
+        "name": "Klasyfikacja zespołów"
+      },
+      "constructor_standings": {
+        "name": "Klasyfikacja konstruktorów"
+      },
+      "last_race_results": {
+        "name": "Wyniki ostatniego wyścigu"
+      },
+      "last_sprint_results": {
+        "name": "Wyniki ostatniego sprintu"
+      },
+      "session_status": {
+        "name": "Status sesji",
+        "state": {
+          "cancelled": "Odwołana",
+          "delayed": "Opóźniona",
+          "finished": "Zakończona",
+          "in_progress": "W toku",
+          "not_started": "Nie rozpoczęta",
+          "red_flag": "Czerwona flaga"
+        }
+      },
+      "current_session": {
+        "name": "Bieżąca sesja"
+      },
+      "race_lap_count": {
+        "name": "Okrążenie wyścigu"
+      },
+      "session_time_remaining": {
+        "name": "Pozostały czas sesji"
+      },
+      "rider_list": {
+        "name": "Lista zawodników"
+      },
+      "rider_positions": {
+        "name": "Pozycje zawodników"
+      },
+      "top_three": {
+        "name": "Pierwsza trójka"
+      },
+      "leader": {
+        "name": "Lider"
+      },
+      "fastest_lap": {
+        "name": "Najszybsze okrążenie"
+      },
+      "pit_stops": {
+        "name": "Postoje w alei serwisowej"
+      },
+      "track_weather": {
+        "name": "Pogoda na torze",
+        "state": {
+          "clear_sky": "Bezchmurnie",
+          "drizzle": "Mżawka",
+          "fog": "Mgła",
+          "freezing_drizzle": "Marznąca mżawka",
+          "freezing_rain": "Marznący deszcz",
+          "heavy_rain": "Ulewny deszcz",
+          "heavy_showers": "Silne przelotne opady",
+          "light_rain": "Lekki deszcz",
+          "mainly_clear": "Przeważnie bezchmurnie",
+          "overcast": "Pochmurno",
+          "partly_cloudy": "Częściowe zachmurzenie",
+          "rain": "Deszcz",
+          "showers": "Przelotne opady",
+          "snow": "Śnieg",
+          "thunderstorm": "Burza"
+        }
+      }
+    },
+    "switch": {
+      "no_spoiler_mode": {
+        "name": "Tryb bez spoilerów"
+      }
+    }
+  }
+}

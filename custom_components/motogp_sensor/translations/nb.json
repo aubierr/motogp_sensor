@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MotoGP Sensor",
+        "description": "Sesongkalender, stillinger, resultater, live timing og banevær for MotoGP. Data fra det åpne Pulselive-API-et (uoffisiell integrasjon).",
+        "data": {
+          "race_week_start_day": "Løpsuken starter"
+        },
+        "data_description": {
+          "race_week_start_day": "Når binærsensoren Løpsuke slås på. Den slås av på slutten av løpsdagen, tidligst 3 timer etter løpsstart."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke koble til MotoGP-API-et"
+    },
+    "abort": {
+      "single_instance_allowed": "MotoGP Sensor er allerede konfigurert"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativer for MotoGP Sensor",
+        "data": {
+          "race_week_start_day": "Løpsuken starter"
+        },
+        "data_description": {
+          "race_week_start_day": "Når binærsensoren Løpsuke slås på. Den slås av på slutten av løpsdagen, tidligst 3 timer etter løpsstart."
+        }
+      }
+    }
+  },
+  "selector": {
+    "race_week_start_day": {
+      "options": {
+        "monday": "Mandag i GP-uken",
+        "sunday": "Søndag før GP-uken",
+        "event_start": "Første dag av GP-et (kun løpshelgen)"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "race_week_started": "Løpsuken har startet",
+      "race_week_ended": "Løpsuken er over",
+      "session_in_progress": "Økt startet",
+      "session_finished": "Økt avsluttet",
+      "session_red_flag": "Rødt flagg",
+      "session_cancelled": "Økt avlyst",
+      "session_delayed": "Økt forsinket",
+      "live_timing_online": "Live timing tilkoblet",
+      "live_timing_offline": "Live timing frakoblet"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "race_week": {
+        "name": "Løpsuke"
+      },
+      "live_timing_online": {
+        "name": "Live timing tilkoblet"
+      }
+    },
+    "calendar": {
+      "season_calendar": {
+        "name": "Sesongkalender"
+      }
+    },
+    "sensor": {
+      "next_race": {
+        "name": "Neste løp"
+      },
+      "next_session": {
+        "name": "Neste økt"
+      },
+      "current_season": {
+        "name": "Nåværende sesong"
+      },
+      "rider_standings": {
+        "name": "Førerstilling"
+      },
+      "team_standings": {
+        "name": "Lagstilling"
+      },
+      "constructor_standings": {
+        "name": "Konstruktørstilling"
+      },
+      "last_race_results": {
+        "name": "Siste løpsresultater"
+      },
+      "last_sprint_results": {
+        "name": "Siste sprintresultater"
+      },
+      "session_status": {
+        "name": "Øktstatus",
+        "state": {
+          "cancelled": "Avlyst",
+          "delayed": "Forsinket",
+          "finished": "Avsluttet",
+          "in_progress": "Pågår",
+          "not_started": "Ikke startet",
+          "red_flag": "Rødt flagg"
+        }
+      },
+      "current_session": {
+        "name": "Nåværende økt"
+      },
+      "race_lap_count": {
+        "name": "Løpsrunde"
+      },
+      "session_time_remaining": {
+        "name": "Gjenstående økttid"
+      },
+      "rider_list": {
+        "name": "Førerliste"
+      },
+      "rider_positions": {
+        "name": "Førerposisjoner"
+      },
+      "top_three": {
+        "name": "Topp tre"
+      },
+      "leader": {
+        "name": "Leder"
+      },
+      "fastest_lap": {
+        "name": "Raskeste runde"
+      },
+      "pit_stops": {
+        "name": "Depotstopp"
+      },
+      "track_weather": {
+        "name": "Banevær",
+        "state": {
+          "clear_sky": "Klarvær",
+          "drizzle": "Yr",
+          "fog": "Tåke",
+          "freezing_drizzle": "Underkjølt yr",
+          "freezing_rain": "Underkjølt regn",
+          "heavy_rain": "Kraftig regn",
+          "heavy_showers": "Kraftige byger",
+          "light_rain": "Lett regn",
+          "mainly_clear": "Stort sett klart",
+          "overcast": "Overskyet",
+          "partly_cloudy": "Delvis skyet",
+          "rain": "Regn",
+          "showers": "Byger",
+          "snow": "Snø",
+          "thunderstorm": "Tordenvær"
+        }
+      }
+    },
+    "switch": {
+      "no_spoiler_mode": {
+        "name": "Spoilerfri modus"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MotoGP Sensor",
+        "description": "Календар сезону, заліки, результати, live-таймінг і погода на трасі для MotoGP. Дані з відкритого API Pulselive (неофіційна інтеграція).",
+        "data": {
+          "race_week_start_day": "Початок гоночного тижня"
+        },
+        "data_description": {
+          "race_week_start_day": "Коли вмикається бінарний датчик «Гоночний тиждень». Він вимикається наприкінці дня гонки, але не раніше ніж через 3 години після старту гонки."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдалося підключитися до API MotoGP"
+    },
+    "abort": {
+      "single_instance_allowed": "MotoGP Sensor уже налаштовано"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметри MotoGP Sensor",
+        "data": {
+          "race_week_start_day": "Початок гоночного тижня"
+        },
+        "data_description": {
+          "race_week_start_day": "Коли вмикається бінарний датчик «Гоночний тиждень». Він вимикається наприкінці дня гонки, але не раніше ніж через 3 години після старту гонки."
+        }
+      }
+    }
+  },
+  "selector": {
+    "race_week_start_day": {
+      "options": {
+        "monday": "Понеділок тижня Гран-прі",
+        "sunday": "Неділя перед тижнем Гран-прі",
+        "event_start": "Перший день Гран-прі (лише гоночний вікенд)"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "race_week_started": "Гоночний тиждень розпочався",
+      "race_week_ended": "Гоночний тиждень завершився",
+      "session_in_progress": "Сесія розпочалася",
+      "session_finished": "Сесія завершилася",
+      "session_red_flag": "Червоний прапор",
+      "session_cancelled": "Сесію скасовано",
+      "session_delayed": "Сесія затримується",
+      "live_timing_online": "Live-таймінг у мережі",
+      "live_timing_offline": "Live-таймінг не в мережі"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "race_week": {
+        "name": "Гоночний тиждень"
+      },
+      "live_timing_online": {
+        "name": "Live-таймінг у мережі"
+      }
+    },
+    "calendar": {
+      "season_calendar": {
+        "name": "Календар сезону"
+      }
+    },
+    "sensor": {
+      "next_race": {
+        "name": "Наступна гонка"
+      },
+      "next_session": {
+        "name": "Наступна сесія"
+      },
+      "current_season": {
+        "name": "Поточний сезон"
+      },
+      "rider_standings": {
+        "name": "Особистий залік"
+      },
+      "team_standings": {
+        "name": "Командний залік"
+      },
+      "constructor_standings": {
+        "name": "Залік виробників"
+      },
+      "last_race_results": {
+        "name": "Результати останньої гонки"
+      },
+      "last_sprint_results": {
+        "name": "Результати останнього спринту"
+      },
+      "session_status": {
+        "name": "Статус сесії",
+        "state": {
+          "cancelled": "Скасовано",
+          "delayed": "Затримується",
+          "finished": "Завершено",
+          "in_progress": "Триває",
+          "not_started": "Не розпочато",
+          "red_flag": "Червоний прапор"
+        }
+      },
+      "current_session": {
+        "name": "Поточна сесія"
+      },
+      "race_lap_count": {
+        "name": "Коло гонки"
+      },
+      "session_time_remaining": {
+        "name": "Залишок часу сесії"
+      },
+      "rider_list": {
+        "name": "Список гонщиків"
+      },
+      "rider_positions": {
+        "name": "Позиції гонщиків"
+      },
+      "top_three": {
+        "name": "Трійка лідерів"
+      },
+      "leader": {
+        "name": "Лідер"
+      },
+      "fastest_lap": {
+        "name": "Найшвидше коло"
+      },
+      "pit_stops": {
+        "name": "Піт-стопи"
+      },
+      "track_weather": {
+        "name": "Погода на трасі",
+        "state": {
+          "clear_sky": "Ясно",
+          "drizzle": "Мряка",
+          "fog": "Туман",
+          "freezing_drizzle": "Крижана мряка",
+          "freezing_rain": "Крижаний дощ",
+          "heavy_rain": "Сильний дощ",
+          "heavy_showers": "Сильні зливи",
+          "light_rain": "Невеликий дощ",
+          "mainly_clear": "Переважно ясно",
+          "overcast": "Похмуро",
+          "partly_cloudy": "Мінлива хмарність",
+          "rain": "Дощ",
+          "showers": "Зливи",
+          "snow": "Сніг",
+          "thunderstorm": "Гроза"
+        }
+      }
+    },
+    "switch": {
+      "no_spoiler_mode": {
+        "name": "Режим без спойлерів"
+      }
+    }
+  }
+}

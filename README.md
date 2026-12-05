@@ -1,5 +1,7 @@
 # MotoGP Sensor for Home Assistant
 
+**English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
+
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=motogp_sensor&category=integration)
 [![Last commit](https://img.shields.io/github/last-commit/aubierr/motogp_sensor)](https://github.com/aubierr/motogp_sensor/commits)
 [![Version](https://img.shields.io/github/v/release/aubierr/motogp_sensor)](https://github.com/aubierr/motogp_sensor/releases)
@@ -103,7 +105,7 @@ Change it later with **Configure** on the integration. Entities you do not need 
 ## Languages
 
 Entity names, states, the setup dialog and the device triggers follow the Home Assistant language:
-English, Czech, Dutch, French, German, Hungarian, Indonesian, Italian, Japanese, Portuguese, Portuguese (Brazil), Spanish and Thai. Corrections from native speakers are welcome.
+English, Czech, Danish, Dutch, French, German, Hungarian, Indonesian, Italian, Japanese, Norwegian (Bokmål), Polish, Portuguese, Portuguese (Brazil), Russian, Simplified Chinese, Spanish, Swedish, Thai and Ukrainian. Corrections from native speakers are welcome.
 
 ## Data sources
 

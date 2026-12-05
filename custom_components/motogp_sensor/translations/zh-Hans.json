@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MotoGP Sensor",
+        "description": "MotoGP 赛季日历、积分榜、比赛结果、实时计时和赛道天气。数据来自公开的 Pulselive API（非官方集成）。",
+        "data": {
+          "race_week_start_day": "比赛周开始时间"
+        },
+        "data_description": {
+          "race_week_start_day": "“比赛周”二元传感器何时开启。它在比赛日结束时关闭，且不早于正赛开始后 3 小时。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到 MotoGP API"
+    },
+    "abort": {
+      "single_instance_allowed": "MotoGP Sensor 已配置"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MotoGP Sensor 选项",
+        "data": {
+          "race_week_start_day": "比赛周开始时间"
+        },
+        "data_description": {
+          "race_week_start_day": "“比赛周”二元传感器何时开启。它在比赛日结束时关闭，且不早于正赛开始后 3 小时。"
+        }
+      }
+    }
+  },
+  "selector": {
+    "race_week_start_day": {
+      "options": {
+        "monday": "大奖赛当周的星期一",
+        "sunday": "大奖赛当周前的星期日",
+        "event_start": "大奖赛第一天（仅比赛周末）"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "race_week_started": "比赛周已开始",
+      "race_week_ended": "比赛周已结束",
+      "session_in_progress": "赛段已开始",
+      "session_finished": "赛段已结束",
+      "session_red_flag": "红旗",
+      "session_cancelled": "赛段已取消",
+      "session_delayed": "赛段已推迟",
+      "live_timing_online": "实时计时在线",
+      "live_timing_offline": "实时计时离线"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "race_week": {
+        "name": "比赛周"
+      },
+      "live_timing_online": {
+        "name": "实时计时在线"
+      }
+    },
+    "calendar": {
+      "season_calendar": {
+        "name": "赛季日历"
+      }
+    },
+    "sensor": {
+      "next_race": {
+        "name": "下一场比赛"
+      },
+      "next_session": {
+        "name": "下一赛段"
+      },
+      "current_season": {
+        "name": "当前赛季"
+      },
+      "rider_standings": {
+        "name": "车手积分榜"
+      },
+      "team_standings": {
+        "name": "车队积分榜"
+      },
+      "constructor_standings": {
+        "name": "制造商积分榜"
+      },
+      "last_race_results": {
+        "name": "上一场正赛结果"
+      },
+      "last_sprint_results": {
+        "name": "上一场冲刺赛结果"
+      },
+      "session_status": {
+        "name": "赛段状态",
+        "state": {
+          "cancelled": "已取消",
+          "delayed": "已推迟",
+          "finished": "已结束",
+          "in_progress": "进行中",
+          "not_started": "未开始",
+          "red_flag": "红旗"
+        }
+      },
+      "current_session": {
+        "name": "当前赛段"
+      },
+      "race_lap_count": {
+        "name": "正赛圈数"
+      },
+      "session_time_remaining": {
+        "name": "赛段剩余时间"
+      },
+      "rider_list": {
+        "name": "车手列表"
+      },
+      "rider_positions": {
+        "name": "车手排位"
+      },
+      "top_three": {
+        "name": "前三名"
+      },
+      "leader": {
+        "name": "领跑者"
+      },
+      "fastest_lap": {
+        "name": "最快圈"
+      },
+      "pit_stops": {
+        "name": "进站"
+      },
+      "track_weather": {
+        "name": "赛道天气",
+        "state": {
+          "clear_sky": "晴朗",
+          "drizzle": "毛毛雨",
+          "fog": "雾",
+          "freezing_drizzle": "冻毛毛雨",
+          "freezing_rain": "冻雨",
+          "heavy_rain": "大雨",
+          "heavy_showers": "强阵雨",
+          "light_rain": "小雨",
+          "mainly_clear": "大致晴朗",
+          "overcast": "阴天",
+          "partly_cloudy": "局部多云",
+          "rain": "雨",
+          "showers": "阵雨",
+          "snow": "雪",
+          "thunderstorm": "雷暴"
+        }
+      }
+    },
+    "switch": {
+      "no_spoiler_mode": {
+        "name": "防剧透模式"
+      }
+    }
+  }
+}
