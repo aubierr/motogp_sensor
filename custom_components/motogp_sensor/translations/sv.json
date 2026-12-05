@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MotoGP Sensor",
+        "description": "Säsongskalender, ställningar, resultat, livetiming och banväder för MotoGP. Data från det öppna Pulselive-API:et (inofficiell integration).",
+        "data": {
+          "race_week_start_day": "Racevecka börjar"
+        },
+        "data_description": {
+          "race_week_start_day": "När binärsensorn Racevecka slås på. Den slås av i slutet av racedagen, tidigast 3 timmar efter racestarten."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunde inte ansluta till MotoGP-API:et"
+    },
+    "abort": {
+      "single_instance_allowed": "MotoGP Sensor är redan konfigurerad"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativ för MotoGP Sensor",
+        "data": {
+          "race_week_start_day": "Racevecka börjar"
+        },
+        "data_description": {
+          "race_week_start_day": "När binärsensorn Racevecka slås på. Den slås av i slutet av racedagen, tidigast 3 timmar efter racestarten."
+        }
+      }
+    }
+  },
+  "selector": {
+    "race_week_start_day": {
+      "options": {
+        "monday": "Måndag i GP-veckan",
+        "sunday": "Söndagen före GP-veckan",
+        "event_start": "Första dagen av GP:t (endast racehelgen)"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "race_week_started": "Raceveckan har börjat",
+      "race_week_ended": "Raceveckan har slutat",
+      "session_in_progress": "Pass startat",
+      "session_finished": "Pass avslutat",
+      "session_red_flag": "Röd flagg",
+      "session_cancelled": "Pass inställt",
+      "session_delayed": "Pass försenat",
+      "live_timing_online": "Livetiming online",
+      "live_timing_offline": "Livetiming offline"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "race_week": {
+        "name": "Racevecka"
+      },
+      "live_timing_online": {
+        "name": "Livetiming online"
+      }
+    },
+    "calendar": {
+      "season_calendar": {
+        "name": "Säsongskalender"
+      }
+    },
+    "sensor": {
+      "next_race": {
+        "name": "Nästa race"
+      },
+      "next_session": {
+        "name": "Nästa pass"
+      },
+      "current_season": {
+        "name": "Aktuell säsong"
+      },
+      "rider_standings": {
+        "name": "Förarställning"
+      },
+      "team_standings": {
+        "name": "Stallställning"
+      },
+      "constructor_standings": {
+        "name": "Konstruktörsställning"
+      },
+      "last_race_results": {
+        "name": "Senaste raceresultat"
+      },
+      "last_sprint_results": {
+        "name": "Senaste sprintresultat"
+      },
+      "session_status": {
+        "name": "Passtatus",
+        "state": {
+          "cancelled": "Inställt",
+          "delayed": "Försenat",
+          "finished": "Avslutat",
+          "in_progress": "Pågår",
+          "not_started": "Ej startat",
+          "red_flag": "Röd flagg"
+        }
+      },
+      "current_session": {
+        "name": "Aktuellt pass"
+      },
+      "race_lap_count": {
+        "name": "Racevarv"
+      },
+      "session_time_remaining": {
+        "name": "Återstående passtid"
+      },
+      "rider_list": {
+        "name": "Förarlista"
+      },
+      "rider_positions": {
+        "name": "Förarpositioner"
+      },
+      "top_three": {
+        "name": "Topp tre"
+      },
+      "leader": {
+        "name": "Ledare"
+      },
+      "fastest_lap": {
+        "name": "Snabbaste varv"
+      },
+      "pit_stops": {
+        "name": "Depåstopp"
+      },
+      "track_weather": {
+        "name": "Banväder",
+        "state": {
+          "clear_sky": "Klar himmel",
+          "drizzle": "Duggregn",
+          "fog": "Dimma",
+          "freezing_drizzle": "Underkylt duggregn",
+          "freezing_rain": "Underkylt regn",
+          "heavy_rain": "Kraftigt regn",
+          "heavy_showers": "Kraftiga skurar",
+          "light_rain": "Lätt regn",
+          "mainly_clear": "Mestadels klart",
+          "overcast": "Mulet",
+          "partly_cloudy": "Delvis molnigt",
+          "rain": "Regn",
+          "showers": "Skurar",
+          "snow": "Snö",
+          "thunderstorm": "Åskväder"
+        }
+      }
+    },
+    "switch": {
+      "no_spoiler_mode": {
+        "name": "Spoilerfritt läge"
+      }
+    }
+  }
+}

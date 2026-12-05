@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MotoGP Sensor",
+        "description": "Календарь сезона, зачёты, результаты, live-тайминг и погода на трассе для MotoGP. Данные из открытого API Pulselive (неофициальная интеграция).",
+        "data": {
+          "race_week_start_day": "Начало гоночной недели"
+        },
+        "data_description": {
+          "race_week_start_day": "Когда включается бинарный датчик «Гоночная неделя». Он выключается в конце дня гонки, но не раньше чем через 3 часа после старта гонки."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к API MotoGP"
+    },
+    "abort": {
+      "single_instance_allowed": "MotoGP Sensor уже настроен"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметры MotoGP Sensor",
+        "data": {
+          "race_week_start_day": "Начало гоночной недели"
+        },
+        "data_description": {
+          "race_week_start_day": "Когда включается бинарный датчик «Гоночная неделя». Он выключается в конце дня гонки, но не раньше чем через 3 часа после старта гонки."
+        }
+      }
+    }
+  },
+  "selector": {
+    "race_week_start_day": {
+      "options": {
+        "monday": "Понедельник недели Гран-при",
+        "sunday": "Воскресенье перед неделей Гран-при",
+        "event_start": "Первый день Гран-при (только гоночный уик-энд)"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "race_week_started": "Гоночная неделя началась",
+      "race_week_ended": "Гоночная неделя закончилась",
+      "session_in_progress": "Сессия началась",
+      "session_finished": "Сессия завершена",
+      "session_red_flag": "Красный флаг",
+      "session_cancelled": "Сессия отменена",
+      "session_delayed": "Сессия задерживается",
+      "live_timing_online": "Live-тайминг в сети",
+      "live_timing_offline": "Live-тайминг не в сети"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "race_week": {
+        "name": "Гоночная неделя"
+      },
+      "live_timing_online": {
+        "name": "Live-тайминг в сети"
+      }
+    },
+    "calendar": {
+      "season_calendar": {
+        "name": "Календарь сезона"
+      }
+    },
+    "sensor": {
+      "next_race": {
+        "name": "Следующая гонка"
+      },
+      "next_session": {
+        "name": "Следующая сессия"
+      },
+      "current_season": {
+        "name": "Текущий сезон"
+      },
+      "rider_standings": {
+        "name": "Личный зачёт"
+      },
+      "team_standings": {
+        "name": "Командный зачёт"
+      },
+      "constructor_standings": {
+        "name": "Зачёт производителей"
+      },
+      "last_race_results": {
+        "name": "Результаты последней гонки"
+      },
+      "last_sprint_results": {
+        "name": "Результаты последнего спринта"
+      },
+      "session_status": {
+        "name": "Статус сессии",
+        "state": {
+          "cancelled": "Отменена",
+          "delayed": "Задерживается",
+          "finished": "Завершена",
+          "in_progress": "Идёт",
+          "not_started": "Не началась",
+          "red_flag": "Красный флаг"
+        }
+      },
+      "current_session": {
+        "name": "Текущая сессия"
+      },
+      "race_lap_count": {
+        "name": "Круг гонки"
+      },
+      "session_time_remaining": {
+        "name": "Оставшееся время сессии"
+      },
+      "rider_list": {
+        "name": "Список гонщиков"
+      },
+      "rider_positions": {
+        "name": "Позиции гонщиков"
+      },
+      "top_three": {
+        "name": "Тройка лидеров"
+      },
+      "leader": {
+        "name": "Лидер"
+      },
+      "fastest_lap": {
+        "name": "Быстрейший круг"
+      },
+      "pit_stops": {
+        "name": "Пит-стопы"
+      },
+      "track_weather": {
+        "name": "Погода на трассе",
+        "state": {
+          "clear_sky": "Ясно",
+          "drizzle": "Морось",
+          "fog": "Туман",
+          "freezing_drizzle": "Ледяная морось",
+          "freezing_rain": "Ледяной дождь",
+          "heavy_rain": "Сильный дождь",
+          "heavy_showers": "Сильные ливни",
+          "light_rain": "Небольшой дождь",
+          "mainly_clear": "Преимущественно ясно",
+          "overcast": "Пасмурно",
+          "partly_cloudy": "Переменная облачность",
+          "rain": "Дождь",
+          "showers": "Ливни",
+          "snow": "Снег",
+          "thunderstorm": "Гроза"
+        }
+      }
+    },
+    "switch": {
+      "no_spoiler_mode": {
+        "name": "Режим без спойлеров"
+      }
+    }
+  }
+}
