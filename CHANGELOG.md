@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2
+
+### Translations
+
+- Added Danish, Norwegian Bokmål, Polish, Russian, Swedish, Ukrainian and Simplified Chinese.
+- The README is now available in 16 languages.
+
 ## 2.0.1
 
 ### Fixes
